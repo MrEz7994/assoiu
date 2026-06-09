@@ -1,0 +1,14 @@
+/Users/ezez/Documents/Rider_projects/seminar1/bin/Debug/net10.0/Seminar1
+/Users/ezez/Documents/Rider_projects/seminar1/bin/Debug/net10.0/Seminar1.deps.json
+/Users/ezez/Documents/Rider_projects/seminar1/bin/Debug/net10.0/Seminar1.runtimeconfig.json
+/Users/ezez/Documents/Rider_projects/seminar1/bin/Debug/net10.0/Seminar1.dll
+/Users/ezez/Documents/Rider_projects/seminar1/bin/Debug/net10.0/Seminar1.pdb
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.AssemblyInfoInputs.cache
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.AssemblyInfo.cs
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.csproj.CoreCompileInputs.cache
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.dll
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/refint/Seminar1.dll
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.pdb
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/Seminar1.genruntimeconfig.cache
+/Users/ezez/Documents/Rider_projects/seminar1/obj/Debug/net10.0/ref/Seminar1.dll

@@ -1,0 +1,22 @@
+@model homework3.Models.Developer
+
+@{
+    ViewData["Title"] = "Удаление разработчика";
+}
+
+<h1>Удаление разработчика</h1>
+
+<div class="form-card">
+    <p><strong>Id:</strong> @Model.Id</p>
+    <p><strong>Имя:</strong> @Model.Name</p>
+    <p><strong>Отдел:</strong> @Model.Department?.Name</p>
+    <p><strong>Количество коммитов:</strong> @Model.Commits</p>
+    <p>Подтвердите удаление записи.</p>
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="form-actions">
+            <button type="submit" class="button danger">Удалить</button>
+            <a asp-action="Index" class="button secondary">Отмена</a>
+        </div>
+    </form>
+</div>

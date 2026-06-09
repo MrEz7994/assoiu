@@ -1,0 +1,18 @@
+@model homework3.Models.Department
+
+@{
+    ViewData["Title"] = "Добавление отдела";
+}
+
+<h1>Добавление отдела</h1>
+
+<form asp-action="Create" method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name" class="validation"></span>
+    <div class="form-actions">
+        <button type="submit" class="button">Сохранить</button>
+        <a asp-action="Index" class="button secondary">Назад</a>
+    </div>
+</form>

@@ -1,0 +1,72 @@
+@model homework3.Models.ReportsViewModel
+
+@{
+    ViewData["Title"] = "Отчет";
+}
+
+<h1>Отчет</h1>
+
+<section class="report-section">
+    <h2>Раздел 1. Полный список разработчиков</h2>
+    <table class="grid">
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Отдел</th>
+                <th>Количество коммитов</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in Model.FullList)
+        {
+            <tr>
+                <td>@row.Name</td>
+                <td>@row.DepartmentName</td>
+                <td>@row.Commits</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="report-section">
+    <h2>Раздел 2. Количество разработчиков по отделам</h2>
+    <table class="grid">
+        <thead>
+            <tr>
+                <th>Отдел</th>
+                <th>Количество</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in Model.CountsByDepartment)
+        {
+            <tr>
+                <td>@row.Department</td>
+                <td>@row.Count</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="report-section">
+    <h2>Раздел 3. Среднее количество коммитов по отделам</h2>
+    <table class="grid">
+        <thead>
+            <tr>
+                <th>Отдел</th>
+                <th>Среднее значение</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var row in Model.AveragesByDepartment)
+        {
+            <tr>
+                <td>@row.Department</td>
+                <td>@row.AverageCommits.ToString("F2")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>

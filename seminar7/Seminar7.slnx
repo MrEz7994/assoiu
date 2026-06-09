@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ConsoleApp1/ConsoleApp1.csproj" />
+  <Project Path="MSTest_Console/MSTest_Console.csproj" />
+  <Project Path="NUnit_Test_Console/NUnit_Test_Console.csproj" />
+  <Project Path="XUnit_BDD/XUnit_BDD.csproj" />
+  <Project Path="XUnit_Test_Console/XUnit_Test_Console.csproj" />
+</Solution>

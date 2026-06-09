@@ -1,0 +1,30 @@
+@model homework3.Models.DepartmentDeleteViewModel
+
+@{
+    ViewData["Title"] = "Удаление отдела";
+}
+
+<h1>Удаление отдела</h1>
+
+<div class="form-card">
+    <p><strong>Id:</strong> @Model.Department.Id</p>
+    <p><strong>Название:</strong> @Model.Department.Name</p>
+    @if (Model.RelatedDevelopersCount > 0)
+    {
+        <p class="validation">Удаление запрещено: с отделом связано разработчиков: @Model.RelatedDevelopersCount.</p>
+        <div class="form-actions">
+            <a asp-action="Index" class="button secondary">Назад</a>
+        </div>
+    }
+    else
+    {
+        <p>Подтвердите удаление записи.</p>
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" name="id" value="@Model.Department.Id" />
+            <div class="form-actions">
+                <button type="submit" class="button danger">Удалить</button>
+                <a asp-action="Index" class="button secondary">Отмена</a>
+            </div>
+        </form>
+    }
+</div>

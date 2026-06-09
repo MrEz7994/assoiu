@@ -1,0 +1,30 @@
+@model homework3.Models.Developer
+
+@{
+    ViewData["Title"] = "Редактирование разработчика";
+}
+
+<h1>Редактирование разработчика</h1>
+
+<form asp-action="Edit" method="post" class="form-card">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="validation"></div>
+    <label asp-for="Name"></label>
+    <input asp-for="Name" />
+    <span asp-validation-for="Name" class="validation"></span>
+
+    <label asp-for="DepartmentId"></label>
+    <select asp-for="DepartmentId" asp-items="ViewBag.Departments">
+        <option value="">Выберите отдел</option>
+    </select>
+    <span asp-validation-for="DepartmentId" class="validation"></span>
+
+    <label asp-for="Commits"></label>
+    <input asp-for="Commits" type="number" min="0" />
+    <span asp-validation-for="Commits" class="validation"></span>
+
+    <div class="form-actions">
+        <button type="submit" class="button">Сохранить</button>
+        <a asp-action="Index" class="button secondary">Назад</a>
+    </div>
+</form>

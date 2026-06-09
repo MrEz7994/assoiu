@@ -1,0 +1,140 @@
+using System.Text;
+
+public class ReportBuilder
+{
+    private readonly DatabaseManager _db;
+    private string _sql = "";
+    private string _title = "";
+    private string[] _headers = [];
+    private int[] _widths = [];
+    private bool _numbered;
+    private string _footer = "";
+
+    public ReportBuilder(DatabaseManager db)
+    {
+        _db = db;
+    }
+
+    public ReportBuilder Query(string sql)
+    {
+        _sql = sql;
+        return this;
+    }
+
+    public ReportBuilder Title(string title)
+    {
+        _title = title;
+        return this;
+    }
+
+    public ReportBuilder Header(params string[] columns)
+    {
+        _headers = columns;
+        return this;
+    }
+
+    public ReportBuilder ColumnWidths(params int[] widths)
+    {
+        _widths = widths;
+        return this;
+    }
+
+    public ReportBuilder Numbered()
+    {
+        _numbered = true;
+        return this;
+    }
+
+    public ReportBuilder Footer(string label)
+    {
+        _footer = label;
+        return this;
+    }
+
+    public string Build()
+    {
+        var (columns, rows) = _db.ExecuteQuery(_sql);
+        var displayHeaders = _headers.Length > 0 ? _headers : columns;
+        var sb = new StringBuilder();
+
+        if (_title.Length > 0)
+        {
+            sb.AppendLine();
+            sb.AppendLine($"=== {_title} ===");
+        }
+
+        int colCount = displayHeaders.Length;
+        int[] widths;
+        if (_widths.Length >= colCount)
+        {
+            widths = _widths;
+        }
+        else
+        {
+            widths = new int[colCount];
+            for (int i = 0; i < colCount; i++)
+            {
+                widths[i] = 20;
+            }
+        }
+
+        int numWidth = _numbered ? 5 : 0;
+
+        if (_numbered)
+        {
+            sb.Append("No".PadRight(numWidth));
+        }
+
+        for (int i = 0; i < colCount; i++)
+        {
+            sb.Append(displayHeaders[i].PadRight(widths[i]));
+        }
+        sb.AppendLine();
+
+        int totalWidth = numWidth;
+        for (int i = 0; i < colCount; i++)
+        {
+            totalWidth += widths[i];
+        }
+        sb.AppendLine(new string('-', totalWidth));
+
+        for (int r = 0; r < rows.Count; r++)
+        {
+            if (_numbered)
+            {
+                sb.Append((r + 1).ToString().PadRight(numWidth));
+            }
+
+            for (int c = 0; c < colCount; c++)
+            {
+                var value = c < rows[r].Length ? rows[r][c] : "";
+                if (value.Length > widths[c] - 1 && widths[c] > 1)
+                {
+                    value = value[..(widths[c] - 1)];
+                }
+                sb.Append(value.PadRight(widths[c]));
+            }
+
+            sb.AppendLine();
+        }
+
+        if (_footer.Length > 0)
+        {
+            sb.AppendLine(new string('-', totalWidth));
+            sb.AppendLine($"{_footer}: {rows.Count}");
+        }
+
+        return sb.ToString();
+    }
+
+    public void Print()
+    {
+        Console.Write(Build());
+    }
+
+    public void SaveToFile(string path)
+    {
+        File.WriteAllText(path, Build());
+        Console.WriteLine($"Отчет сохранен в файл: {path}");
+    }
+}

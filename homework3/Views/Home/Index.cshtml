@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<section class="hero">
+    <h1>Приложение для учета разработчиков и отделов</h1>
+    <p>SQLite, Entity Framework Core, LINQ и ASP.NET MVC.</p>
+</section>
+
+<section class="cards">
+    <a class="card" asp-controller="Departments" asp-action="Index">
+        <h2>Отделы</h2>
+        <p>Просмотр, добавление, редактирование и удаление записей справочника.</p>
+    </a>
+    <a class="card" asp-controller="Developers" asp-action="Index">
+        <h2>Разработчики</h2>
+        <p>Работа с основной таблицей и выбор отдела из выпадающего списка.</p>
+    </a>
+    <a class="card" asp-controller="Reports" asp-action="Index">
+        <h2>Отчет</h2>
+        <p>Три раздела на LINQ: полный список, количество и среднее число коммитов.</p>
+    </a>
+</section>

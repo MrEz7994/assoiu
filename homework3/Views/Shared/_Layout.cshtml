@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - homework3</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand">
+                <a asp-controller="Home" asp-action="Index">Homework 3</a>
+            </div>
+            <nav class="site-nav">
+                <a asp-controller="Departments" asp-action="Index">Отделы</a>
+                <a asp-controller="Developers" asp-action="Index">Разработчики</a>
+                <a asp-controller="Reports" asp-action="Index">Отчет</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container content">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="message success">@successMessage</div>
+        }
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="message error">@errorMessage</div>
+        }
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

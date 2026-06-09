@@ -1,0 +1,22 @@
+dev_id;dep_id;dev_name;dev_commits
+1;1;Ivan Petrov;128
+2;1;Anna Smirnova;142
+3;1;Maksim Orlov;119
+4;2;Elena Volkova;98
+5;2;Dmitry Fedorov;111
+6;2;Kirill Sokolov;87
+7;3;Olga Morozova;76
+8;3;Nikita Pavlov;84
+9;3;Maria Belova;91
+10;4;Artem Kozlov;133
+11;4;Sofia Egorova;127
+12;4;Roman Lebedev;140
+13;5;Polina Ivanova;69
+14;5;Denis Zaitsev;74
+15;5;Yulia Medvedeva;81
+16;6;Ilya Popov;95
+17;6;Vera Mikhailova;102
+18;6;Timur Andreev;89
+19;7;Alina Karpova;58
+20;7;Pavel Vinogradov;64
+21;7;Kristina Sorokina;71
